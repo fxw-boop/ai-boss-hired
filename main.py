@@ -11,6 +11,7 @@ MAX_CHARS = 200
 
 def validate(line: str) -> str:
     assert line.strip(), "entry must not be blank"
+    assert line == line.strip(), "entry must not have surrounding whitespace"
     assert "\n" not in line, "entry must be a single line"
     assert len(line) <= MAX_CHARS, f"entry is {len(line)} chars, limit {MAX_CHARS}"
     return line
